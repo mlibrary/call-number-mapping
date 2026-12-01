@@ -1,6 +1,5 @@
 FROM php:8.5-apache@sha256:0110f2cd5f4d58417afc7340b22c4ddcce54e970b87c03a6c77259b07b47c325
 
-
 RUN apt-get update \
  && apt-get upgrade -y \
  && apt-get install -y \
@@ -13,7 +12,9 @@ RUN apt-get update \
  && a2enmod remoteip \
  && mkdir -p \
      /var/cache/apache2/mod_auth_openidc/oidc-sessions \
-     /var/cache/apache2/twig /var/www/lib \
+     /var/cache/apache2/twig \
+     /var/www/lib \
+     /var/www/empty \
  && chown \
      www-data:www-data \
     /var/cache/apache2/mod_auth_openidc/oidc-sessions \
@@ -26,7 +27,6 @@ RUN apt-get update \
      https://getcomposer.org/download/latest-stable/composer.phar \
  && chmod +x /usr/local/bin/composer \
  && git config --global --add safe.directory /var/www \
- && mkdir -p /var/www/empty \
  && echo "session.upload_progress.enabled = 0" > /usr/local/etc/php/conf.d/99-upload-progress.ini
 
 COPY apache/auth_openidc.conf /etc/apache2/mods-enabled/auth_openidc.conf
