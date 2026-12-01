@@ -10,6 +10,7 @@ RUN apt-get update \
  && apt-get clean \
  && (apt-get distclean || rm -rf  /var/cache/apt/archives /var/lib/apt/lists/*) \
  && a2enmod authnz_ldap \
+ && a2enmod remoteip \
  && mkdir -p \
      /var/cache/apache2/mod_auth_openidc/oidc-sessions \
      /var/cache/apache2/twig /var/www/lib \
@@ -31,6 +32,7 @@ RUN apt-get update \
 COPY apache/auth_openidc.conf /etc/apache2/mods-enabled/auth_openidc.conf
 COPY apache/ports.conf /etc/apache2/ports.conf
 COPY apache/001-server-status.conf /etc/apache2/sites-enabled/001-server-status.conf
+COPY apache/002-server-remoteip.conf /etc/apache2/sites-enabled/002-server-remoteip.conf
 COPY composer.lock composer.json /var/www/
 
 RUN cd /var/www && composer install
