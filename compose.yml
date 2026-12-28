@@ -15,7 +15,7 @@ services:
     - db
 
   db:
-    image: mariadb:13.0
+    image: mariadb:13.1
     env_file:
     - .env
     volumes:
@@ -23,7 +23,7 @@ services:
     - "./db/init-data-tables.sql:/docker-entrypoint-initdb.d/init-data.sql"
 
   apache-exporter:
-    image: bitnami/apache-exporter:latest@sha256:0f0fca68e6d30bdce583080c1b0c587b3804bb017bdb785557e40845ffea8bb4
+    image: bitnami/apache-exporter:latest@sha256:7fae7c722c693c21b1a46481c967220855cb4621762a7e2f884a1f70ea02ff9a
     command: [ "--scrape_uri=http://web:81/server-status?auto" ]
     profiles:
       - monitoring
